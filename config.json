@@ -1,6 +1,16 @@
 {
   "fondo": ["#E3F2FD", "#BBDEFB"],
   "imagenes": [
-    "imagenes/snupi_depana.png"
+    "imagenes/snupi_abrazo.png",
+    "imagenes/snupi_acostado.png",
+    "imagenes/snupi_caminando.png",
+    "imagenes/snupi_depana.png",
+    "imagenes/snupi_deportivo.png",
+    "imagenes/snupi_dormido.png",
+    "imagenes/snupi_lentes.png",
+    "imagenes/snupi_marinero.png",
+    "imagenes/snupi_muneconavidad.png",
+    "imagenes/snupi_navidad.png",
+    "imagenes/snupi_scout.png"
   ]
 }
