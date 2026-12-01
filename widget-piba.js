@@ -1,17 +1,10 @@
-// Variables used by Scriptable.
-// These must be at the very top of the file. Do not edit.
-// icon-color: red; icon-glyph: heart;
-
-// ===== Configuración =====
 const USUARIO = "henryda2004"
 const REPO = "widget-piba"
 const RAMA = "main"
 const BASE = `https://raw.githubusercontent.com/${USUARIO}/${REPO}/${RAMA}/`
 
-// Cada cuántos minutos pedirle a iOS que refresque (iOS decide al final)
 const MINUTOS_REFRESCO = 30
 
-// ===== Caché local (para que funcione aunque no haya internet) =====
 const fm = FileManager.local()
 const dir = fm.joinPath(fm.documentsDirectory(), "widget-piba")
 if (!fm.fileExists(dir)) fm.createDirectory(dir)
@@ -19,7 +12,6 @@ const rutaDatos = fm.joinPath(dir, "config.json")
 const rutaImagen = fm.joinPath(dir, "ultima.png")
 const rutaIndice = fm.joinPath(dir, "indice.txt")
 
-// Descarga config.json del repo; si falla, usa la última copia guardada
 async function cargarDatos() {
   try {
     const datos = await new Request(BASE + "config.json").loadJSON()
@@ -31,7 +23,6 @@ async function cargarDatos() {
   }
 }
 
-// Escoge una imagen al azar, sin repetir la anterior
 function elegirIndice(total) {
   let anterior = -1
   if (fm.fileExists(rutaIndice)) anterior = parseInt(fm.readString(rutaIndice))
@@ -41,7 +32,6 @@ function elegirIndice(total) {
   return i
 }
 
-// Descarga la imagen elegida; si falla, muestra la última que se vio
 async function cargarImagen(datos) {
   try {
     const i = elegirIndice(datos.imagenes.length)
@@ -57,7 +47,6 @@ async function crearWidget() {
   const datos = await cargarDatos()
   const w = new ListWidget()
 
-  // Fondo con degradado (los colores salen del config.json)
   const colores = (datos && datos.fondo) || ["#FFF8E7", "#FFE3EC"]
   const grad = new LinearGradient()
   grad.colors = colores.map(c => new Color(c))
@@ -85,7 +74,6 @@ const widget = await crearWidget()
 if (config.runsInWidget) {
   Script.setWidget(widget)
 } else {
-  // Al correrlo dentro de la app, muestra una vista previa
   await widget.presentSmall()
 }
 Script.complete()
